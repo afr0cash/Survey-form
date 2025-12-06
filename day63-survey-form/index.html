@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Survey Form · Day 63</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="header-content">
+          <div class="logo">
+            <span class="logo-icon">📋</span>
+            <h1>Customer Survey</h1>
+          </div>
+          <p class="header-subtitle">Your feedback helps us improve</p>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="container">
+          <!-- Progress Bar -->
+          <div class="progress-section">
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text">
+              <span id="currentStep">1</span> of <span id="totalSteps">5</span> sections
+            </p>
+          </div>
+
+          <form id="surveyForm" class="survey-form">
+            <!-- Section 1: Personal Information -->
+            <section class="form-section active" data-section="1">
+              <h2 class="section-title">Personal Information</h2>
+              <p class="section-description">Let's start with some basic information</p>
+
+              <div class="form-group">
+                <label for="fullName" class="form-label">
+                  Full Name <span class="required">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  class="form-input"
+                  placeholder="Enter your full name"
+                  required
+                />
+                <span class="error-message" id="fullNameError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="email" class="form-label">
+                  Email Address <span class="required">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="form-input"
+                  placeholder="your.email@example.com"
+                  required
+                />
+                <span class="error-message" id="emailError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="age" class="form-label">Age Range</label>
+                <select id="age" name="age" class="form-select">
+                  <option value="">Select age range</option>
+                  <option value="18-24">18-24</option>
+                  <option value="25-34">25-34</option>
+                  <option value="35-44">35-44</option>
+                  <option value="45-54">45-54</option>
+                  <option value="55-64">55-64</option>
+                  <option value="65+">65+</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Gender</label>
+                <div class="radio-group">
+                  <label class="radio-label">
+                    <input type="radio" name="gender" value="male" />
+                    <span>Male</span>
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="gender" value="female" />
+                    <span>Female</span>
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="gender" value="other" />
+                    <span>Other</span>
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="gender" value="prefer-not-to-say" />
+                    <span>Prefer not to say</span>
+                  </label>
+                </div>
+              </div>
+            </section>
+
+            <!-- Section 2: Product Experience -->
+            <section class="form-section" data-section="2">
+              <h2 class="section-title">Product Experience</h2>
+              <p class="section-description">Tell us about your experience with our product</p>
+
+              <div class="form-group">
+                <label class="form-label">
+                  How satisfied are you with our product? <span class="required">*</span>
+                </label>
+                <div class="rating-group">
+                  <input type="radio" name="satisfaction" id="satisfaction-1" value="1" required />
+                  <label for="satisfaction-1" class="rating-label">1</label>
+                  <input type="radio" name="satisfaction" id="satisfaction-2" value="2" />
+                  <label for="satisfaction-2" class="rating-label">2</label>
+                  <input type="radio" name="satisfaction" id="satisfaction-3" value="3" />
+                  <label for="satisfaction-3" class="rating-label">3</label>
+                  <input type="radio" name="satisfaction" id="satisfaction-4" value="4" />
+                  <label for="satisfaction-4" class="rating-label">4</label>
+                  <input type="radio" name="satisfaction" id="satisfaction-5" value="5" />
+                  <label for="satisfaction-5" class="rating-label">5</label>
+                </div>
+                <div class="rating-labels">
+                  <span>Very Dissatisfied</span>
+                  <span>Very Satisfied</span>
+                </div>
+                <span class="error-message" id="satisfactionError"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">
+                  How likely are you to recommend us to a friend? <span class="required">*</span>
+                </label>
+                <div class="rating-group">
+                  <input type="radio" name="recommend" id="recommend-1" value="1" required />
+                  <label for="recommend-1" class="rating-label">1</label>
+                  <input type="radio" name="recommend" id="recommend-2" value="2" />
+                  <label for="recommend-2" class="rating-label">2</label>
+                  <input type="radio" name="recommend" id="recommend-3" value="3" />
+                  <label for="recommend-3" class="rating-label">3</label>
+                  <input type="radio" name="recommend" id="recommend-4" value="4" />
+                  <label for="recommend-4" class="rating-label">4</label>
+                  <input type="radio" name="recommend" id="recommend-5" value="5" />
+                  <label for="recommend-5" class="rating-label">5</label>
+                </div>
+                <div class="rating-labels">
+                  <span>Not Likely</span>
+                  <span>Very Likely</span>
+                </div>
+                <span class="error-message" id="recommendError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="features" class="form-label">
+                  Which features do you use most? (Select all that apply)
+                </label>
+                <div class="checkbox-group">
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="features" value="feature-1" />
+                    <span>Feature 1</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="features" value="feature-2" />
+                    <span>Feature 2</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="features" value="feature-3" />
+                    <span>Feature 3</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="features" value="feature-4" />
+                    <span>Feature 4</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="features" value="feature-5" />
+                    <span>Feature 5</span>
+                  </label>
+                </div>
+              </div>
+            </section>
+
+            <!-- Section 3: Feedback -->
+            <section class="form-section" data-section="3">
+              <h2 class="section-title">Your Feedback</h2>
+              <p class="section-description">We'd love to hear your thoughts</p>
+
+              <div class="form-group">
+                <label for="whatYouLike" class="form-label">What do you like most?</label>
+                <textarea
+                  id="whatYouLike"
+                  name="whatYouLike"
+                  class="form-textarea"
+                  rows="4"
+                  placeholder="Tell us what you enjoy about our product..."
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="improvements" class="form-label">What could we improve?</label>
+                <textarea
+                  id="improvements"
+                  name="improvements"
+                  class="form-textarea"
+                  rows="4"
+                  placeholder="Share your suggestions for improvement..."
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="additionalComments" class="form-label">Additional Comments</label>
+                <textarea
+                  id="additionalComments"
+                  name="additionalComments"
+                  class="form-textarea"
+                  rows="4"
+                  placeholder="Any other comments or feedback..."
+                ></textarea>
+              </div>
+            </section>
+
+            <!-- Section 4: Usage Patterns -->
+            <section class="form-section" data-section="4">
+              <h2 class="section-title">Usage Patterns</h2>
+              <p class="section-description">Help us understand how you use our product</p>
+
+              <div class="form-group">
+                <label for="usageFrequency" class="form-label">
+                  How often do you use our product? <span class="required">*</span>
+                </label>
+                <select id="usageFrequency" name="usageFrequency" class="form-select" required>
+                  <option value="">Select frequency</option>
+                  <option value="daily">Daily</option>
+                  <option value="weekly">Weekly</option>
+                  <option value="monthly">Monthly</option>
+                  <option value="rarely">Rarely</option>
+                  <option value="first-time">First time</option>
+                </select>
+                <span class="error-message" id="usageFrequencyError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="primaryUse" class="form-label">What is your primary use case?</label>
+                <select id="primaryUse" name="primaryUse" class="form-select">
+                  <option value="">Select use case</option>
+                  <option value="personal">Personal</option>
+                  <option value="business">Business</option>
+                  <option value="education">Education</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">How did you hear about us?</label>
+                <div class="radio-group">
+                  <label class="radio-label">
+                    <input type="radio" name="source" value="social-media" />
+                    <span>Social Media</span>
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="source" value="search-engine" />
+                    <span>Search Engine</span>
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="source" value="friend-referral" />
+                    <span>Friend Referral</span>
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="source" value="advertisement" />
+                    <span>Advertisement</span>
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="source" value="other" />
+                    <span>Other</span>
+                  </label>
+                </div>
+              </div>
+            </section>
+
+            <!-- Section 5: Contact Preferences -->
+            <section class="form-section" data-section="5">
+              <h2 class="section-title">Contact Preferences</h2>
+              <p class="section-description">How would you like us to stay in touch?</p>
+
+              <div class="form-group">
+                <label class="form-label">Communication Preferences</label>
+                <div class="checkbox-group">
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="contactPrefs" value="email" />
+                    <span>Email Updates</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="contactPrefs" value="newsletter" />
+                    <span>Newsletter</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="contactPrefs" value="promotions" />
+                    <span>Promotions & Offers</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="contactPrefs" value="product-updates" />
+                    <span>Product Updates</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">
+                  Would you like to participate in future surveys?
+                </label>
+                <div class="radio-group">
+                  <label class="radio-label">
+                    <input type="radio" name="futureSurveys" value="yes" />
+                    <span>Yes, I'd love to</span>
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="futureSurveys" value="maybe" />
+                    <span>Maybe</span>
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="futureSurveys" value="no" />
+                    <span>No, thank you</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="checkbox-label terms-label">
+                  <input type="checkbox" name="terms" id="terms" required />
+                  <span>
+                    I agree to the <a href="#" class="link">Terms and Conditions</a> and
+                    <a href="#" class="link">Privacy Policy</a> <span class="required">*</span>
+                  </span>
+                </label>
+                <span class="error-message" id="termsError"></span>
+              </div>
+            </section>
+
+            <!-- Navigation Buttons -->
+            <div class="form-navigation">
+              <button type="button" class="btn btn-secondary" id="prevBtn" style="display: none">
+                ← Previous
+              </button>
+              <button type="button" class="btn btn-primary" id="nextBtn">Next →</button>
+              <button type="submit" class="btn btn-primary" id="submitBtn" style="display: none">
+                Submit Survey
+              </button>
+            </div>
+          </form>
+
+          <!-- Success Message -->
+          <div id="successMessage" class="success-message" style="display: none">
+            <div class="success-content">
+              <span class="success-icon">✓</span>
+              <h2>Thank You!</h2>
+              <p>Your survey has been submitted successfully.</p>
+              <p class="success-subtext">We appreciate your time and feedback!</p>
+              <button type="button" class="btn btn-primary" id="resetBtn">Submit Another</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <p>Day 63 · 100 Days of Code Challenge</p>
+      </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
+
